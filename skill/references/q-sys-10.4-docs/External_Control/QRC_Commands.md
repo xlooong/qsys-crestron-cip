@@ -282,6 +282,50 @@ Save control settings to a snapshot bank and number.
 | 3 | Bad Page Request |
 | 4 | Missing file |
 | 5 | Change Groups exhausted |
+
+---
+
+## 实测踩坑（2026-10-24，Crestron Simpl# 对接验证）
+
+### Poll 响应格式：是 result，不是 notification
+
+TCP QRC（端口 1710）的 `ChangeGroup.Poll` 响应是 **JSON-RPC result 格式**（带 id）：
+```json
+{"jsonrpc":"2.0","result":{"Id":"my_group","Changes":[...]},"id":123}
+```
+
+**不是** notification 格式（没有 `method` 字段）。开源项目 `qsys-tools/qsys-qrc-proxy` 里判断 `r.method == 'ChangeGroup.Poll'` 是 WebSocket QRWC 的格式，TCP QRC 不一样。
+
+**判断方法**：消息里包含 `"Changes":[` 就按 Poll 响应处理。
+
+### 布尔控件 Value 是浮点数，不是 true/false
+
+QRC 返回的布尔控件 Value 是 `1.0` / `0.0` 浮点数，不是 JSON 布尔值 `true` / `false`：
+```json
+{"Name":"bypass","Value":1.0,"String":"bypassed"}
+```
+
+**解析方法**：先按 float 解析，再判断 `> 0.5` 转 bool。
+
+### Toggle 状态必须从 Poll 反馈同步
+
+Toggle 按钮（Bypass/Invert/Mute）的状态变量，如果只靠"初始 false + 按钮点击翻转"，会和 QSC 实际状态不同步。
+
+**正确做法**：
+1. 连接后主动发 `Component.GetControls` 获取初始状态
+2. **Poll 反馈回来后，同时更新 toggle 变量和 UI**
+3. 按钮点击时，读当前 toggle 变量，发相反值
+
+### 组件名和控件名大小写敏感
+
+- 组件名：`Gain` / `Selector` / `Mixer_8x8`（和 Q-SYS Designer 里完全一致）
+- 控件名：`bypass` / `invert` / `mute` / `gain`（全小写，无 input.1. 前缀）
+- Mixer 控件：`input.1.output.1.gain`（I/J 从 1 开始）
+- Selector 控件：`selector.0` ~ `selector.3`（从 0 开始）
+
+### 先用 Python 探测，不要猜
+
+对接前先写 Python 脚本连 1710 端口，用 `Component.GetControls` 拿到真实控件名和类型，不要凭记忆猜。
 | 6 | Unknown change group |
 | 7 | Unknown component name |
 | 8 | Unknown control |

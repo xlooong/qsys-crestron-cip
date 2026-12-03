@@ -1,9 +1,9 @@
 # Q-SYS DeveloperHelp Knowledge Base
 
 > 来源: https://help.qsys.com/DeveloperHelp/
-> 抓取时间: 2026-10-12（缺失页补抓: 2026-10-16，全部 27 页补齐）
+> 抓取时间: 2026-10-12（缺失页补抓: 2026-10-16；2026-10-10 补 `JSON_Example` / `Telnet_Example` 官方现行页）
 > 用途: qplug 插件开发参考知识库
-> 已抓取: 43 个页面
+> 已抓取: 45 个页面（37 篇站点原文 + 8 篇社区/PDF 整理）
 
 ## 目录结构 / Directory
 

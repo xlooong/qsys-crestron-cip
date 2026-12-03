@@ -1,0 +1,1681 @@
+{
+  "core": {
+    "model": "Core 110f",
+    "name": "Core-1"
+  },
+  "usb_sound_cards": 1,
+  "pages": [
+    "Audio",
+    "Control"
+  ],
+  "components": [
+    {
+      "name": "MIC_IN",
+      "inventory": "Mic/Line In",
+      "page": "Audio",
+      "x": 60,
+      "y": 120
+    },
+    {
+      "name": "MIC_TRIM",
+      "class": "gain",
+      "label": "Mic Trim",
+      "page": "Audio",
+      "x": 320,
+      "y": 120,
+      "script_access": "All",
+      "values": {
+        "gain": -12,
+        "mute": false
+      }
+    },
+    {
+      "name": "AEC_01",
+      "class": "acoustic_echo_canceler_simd",
+      "page": "Audio",
+      "x": 540,
+      "y": 120,
+      "properties": {
+        "channel_count": 1
+      },
+      "script_access": "All"
+    },
+    {
+      "name": "USB_RX",
+      "inventory": "USB Sound Card 1 In",
+      "page": "Audio",
+      "x": 60,
+      "y": 400
+    },
+    {
+      "name": "MIX_SPK",
+      "class": "mixer",
+      "label": "Speaker Mix",
+      "page": "Audio",
+      "x": 800,
+      "y": 120,
+      "properties": {
+        "n_inputs": 2,
+        "n_outputs": 1
+      },
+      "script_access": "All"
+    },
+    {
+      "name": "VOL_PROG",
+      "class": "gain",
+      "label": "Program Level",
+      "page": "Audio",
+      "x": 1020,
+      "y": 120,
+      "script_access": "All",
+      "values": {
+        "gain": -6,
+        "mute": false
+      }
+    },
+    {
+      "name": "SPK_OUT",
+      "inventory": "Line Out",
+      "page": "Audio",
+      "x": 1240,
+      "y": 120
+    },
+    {
+      "name": "USB_TX",
+      "inventory": "USB Sound Card 1 Out",
+      "page": "Audio",
+      "x": 1020,
+      "y": 400
+    },
+    {
+      "name": "SYS",
+      "class": "device_controller_script",
+      "label": "Boardroom Control",
+      "page": "Control",
+      "x": 120,
+      "y": 120,
+      "script_access": "All",
+      "text_controller": {
+        "controls": [
+          {
+            "name": "NavHome",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "NavAudio",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "NavMatrix",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "NavDisplay",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "NavLight",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "ModeMeeting",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "ModePresentation",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "ModeAV",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "ModeAllOff",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "ModeStatus",
+            "type": "status_text"
+          },
+          {
+            "name": "MicGain",
+            "type": "knob",
+            "unit": "dB",
+            "min": -40,
+            "max": 0
+          },
+          {
+            "name": "MicMute",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MicLed",
+            "type": "led"
+          },
+          {
+            "name": "PgmGain",
+            "type": "knob",
+            "unit": "dB",
+            "min": -40,
+            "max": 10
+          },
+          {
+            "name": "PgmMute",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "PgmLed",
+            "type": "led"
+          },
+          {
+            "name": "AudioReset",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Disp1On",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Disp1Off",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Disp1Led",
+            "type": "led"
+          },
+          {
+            "name": "Disp1Text",
+            "type": "status_text"
+          },
+          {
+            "name": "Disp2On",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Disp2Off",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Disp2Led",
+            "type": "led"
+          },
+          {
+            "name": "Disp2Text",
+            "type": "status_text"
+          },
+          {
+            "name": "DispAllOn",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "DispAllOff",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z1Light",
+            "type": "knob",
+            "unit": "Percent",
+            "min": 0,
+            "max": 100
+          },
+          {
+            "name": "Z1LightOn",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z1LightOff",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z1LightLed",
+            "type": "led"
+          },
+          {
+            "name": "Z1CurtainOpen",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z1CurtainStop",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z1CurtainClose",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z1CurtainText",
+            "type": "status_text"
+          },
+          {
+            "name": "Z2Light",
+            "type": "knob",
+            "unit": "Percent",
+            "min": 0,
+            "max": 100
+          },
+          {
+            "name": "Z2LightOn",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z2LightOff",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z2LightLed",
+            "type": "led"
+          },
+          {
+            "name": "Z2CurtainOpen",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z2CurtainStop",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z2CurtainClose",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "Z2CurtainText",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxOut1",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut2",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut3",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut4",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut5",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut6",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut7",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxOut8",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "MtxIn1",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn2",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn3",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn4",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn5",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn6",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn7",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxIn8",
+            "type": "button",
+            "button_type": "trigger"
+          },
+          {
+            "name": "MtxRow1",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow2",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow3",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow4",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow5",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow6",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow7",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxRow8",
+            "type": "status_text"
+          },
+          {
+            "name": "MtxHint",
+            "type": "status_text"
+          }
+        ],
+        "lua": "\n-- ============================================================================\n-- 董事长会议室 · 控制逻辑（占位版）\n-- 音频为真链路；显示器 / 视频矩阵 / 灯光 / 窗帘为界面状态机，\n-- 真机驱动统一放在 send_* 四个空函数里，接入设备时只改那里。\n-- ============================================================================\n\nlocal MIC  = Component.New(\"MIC_TRIM\")\nlocal PROG = Component.New(\"VOL_PROG\")\n\nlocal route    = {1, 2, 3, 4, 5, 6, 7, 8}   -- 每个输出当前选的信源\nlocal sel      = 1\nlocal disp     = {true, true}\nlocal light    = {70, 70}\nlocal curtain  = {\"关闭\", \"关闭\"}\nlocal modeName = \"会议模式\"\n\n-- ---- 真机驱动入口（现在为空） ----------------------------------------------\nlocal function send_display(i, on) end\nlocal function send_light(i, level) end\nlocal function send_curtain(i, action) end\nlocal function send_matrix(out, src) end\n\n-- ---- 界面刷新（只在值真的变了时才写，避免事件回环） ------------------------\nlocal function set_bool(ctl, v)\n  if ctl.Boolean ~= v then ctl.Boolean = v end\nend\n\nlocal function refresh_mode()\n  set_bool(Controls.ModeMeeting, modeName == \"会议模式\")\n  set_bool(Controls.ModePresentation, modeName == \"演示模式\")\n  set_bool(Controls.ModeAV, modeName == \"影音模式\")\n  Controls.ModeStatus.String = modeName\nend\n\nlocal function refresh_audio()\n  MIC[\"gain\"].Value  = Controls.MicGain.Value\n  MIC[\"mute\"].Value  = Controls.MicMute.Boolean\n  PROG[\"gain\"].Value = Controls.PgmGain.Value\n  PROG[\"mute\"].Value = Controls.PgmMute.Boolean\n  set_bool(Controls.MicLed, not Controls.MicMute.Boolean)\n  set_bool(Controls.PgmLed, not Controls.PgmMute.Boolean)\nend\n\nlocal function refresh_display()\n  set_bool(Controls.Disp1Led, disp[1])\n  set_bool(Controls.Disp2Led, disp[2])\n  Controls.Disp1Text.String = disp[1] and \"已开启\" or \"已关闭\"\n  Controls.Disp2Text.String = disp[2] and \"已开启\" or \"已关闭\"\nend\n\nlocal function refresh_light()\n  if Controls.Z1Light.Value ~= light[1] then Controls.Z1Light.Value = light[1] end\n  if Controls.Z2Light.Value ~= light[2] then Controls.Z2Light.Value = light[2] end\n  set_bool(Controls.Z1LightLed, light[1] > 0)\n  set_bool(Controls.Z2LightLed, light[2] > 0)\n  Controls.Z1CurtainText.String = curtain[1]\n  Controls.Z2CurtainText.String = curtain[2]\nend\n\nlocal function refresh_matrix()\n  local names = {\"MtxRow1\", \"MtxRow2\", \"MtxRow3\", \"MtxRow4\",\n                 \"MtxRow5\", \"MtxRow6\", \"MtxRow7\", \"MtxRow8\"}\n  for i = 1, 8 do\n    Controls[names[i]].String = \"OUT\" .. i .. \"     ←     IN\" .. route[i]\n  end\n  local outs = {\"MtxOut1\", \"MtxOut2\", \"MtxOut3\", \"MtxOut4\",\n                \"MtxOut5\", \"MtxOut6\", \"MtxOut7\", \"MtxOut8\"}\n  for i = 1, 8 do\n    set_bool(Controls[outs[i]], sel == i)\n  end\n  Controls.MtxHint.String = \"正在编辑 OUT\" .. sel .. \" · 点右侧信源即切换\"\nend\n\n-- ---- 模式 ----------------------------------------------------------------\nlocal function apply_mode(name)\n  modeName = name\n  if name == \"会议模式\" then\n    Controls.MicGain.Value = -12\n    Controls.PgmGain.Value = -6\n    set_bool(Controls.MicMute, false)\n    set_bool(Controls.PgmMute, false)\n    disp = {true, true}\n    light = {70, 70}\n    curtain = {\"关闭\", \"关闭\"}\n    route = {1, 1, 1, 1, 1, 1, 1, 1}\n  elseif name == \"演示模式\" then\n    Controls.MicGain.Value = -18\n    Controls.PgmGain.Value = -20\n    set_bool(Controls.MicMute, false)\n    set_bool(Controls.PgmMute, false)\n    disp = {true, false}\n    light = {30, 30}\n    curtain = {\"打开\", \"关闭\"}\n    route = {2, 2, 2, 2, 2, 2, 2, 2}\n  elseif name == \"影音模式\" then\n    Controls.MicGain.Value = -20\n    Controls.PgmGain.Value = -10\n    set_bool(Controls.MicMute, true)\n    set_bool(Controls.PgmMute, false)\n    disp = {true, true}\n    light = {10, 10}\n    curtain = {\"关闭\", \"关闭\"}\n    route = {3, 3, 3, 3, 3, 3, 3, 3}\n  else\n    modeName = \"全部关闭\"\n    set_bool(Controls.MicMute, true)\n    set_bool(Controls.PgmMute, true)\n    disp = {false, false}\n    light = {0, 0}\n    curtain = {\"关闭\", \"关闭\"}\n  end\n  refresh_audio()\n  refresh_display()\n  refresh_light()\n  refresh_matrix()\n  refresh_mode()\nend\n\n-- ---- 模式按钮 ------------------------------------------------------------\nControls.ModeMeeting.EventHandler = function()\n  if Controls.ModeMeeting.Boolean then apply_mode(\"会议模式\") else refresh_mode() end\nend\nControls.ModePresentation.EventHandler = function()\n  if Controls.ModePresentation.Boolean then apply_mode(\"演示模式\") else refresh_mode() end\nend\nControls.ModeAV.EventHandler = function()\n  if Controls.ModeAV.Boolean then apply_mode(\"影音模式\") else refresh_mode() end\nend\nControls.ModeAllOff.EventHandler = function() apply_mode(\"全部关闭\") end\n\n-- ---- 音频 ----------------------------------------------------------------\nControls.MicGain.EventHandler = function() refresh_audio() end\nControls.MicMute.EventHandler = function() refresh_audio() end\nControls.PgmGain.EventHandler = function() refresh_audio() end\nControls.PgmMute.EventHandler = function() refresh_audio() end\nControls.AudioReset.EventHandler = function()\n  Controls.MicGain.Value = -12\n  Controls.PgmGain.Value = -6\n  set_bool(Controls.MicMute, false)\n  set_bool(Controls.PgmMute, false)\n  refresh_audio()\nend\n\n-- ---- 显示器 --------------------------------------------------------------\nControls.Disp1On.EventHandler  = function() disp[1] = true  ; send_display(1, true)  ; refresh_display() end\nControls.Disp1Off.EventHandler = function() disp[1] = false ; send_display(1, false) ; refresh_display() end\nControls.Disp2On.EventHandler  = function() disp[2] = true  ; send_display(2, true)  ; refresh_display() end\nControls.Disp2Off.EventHandler = function() disp[2] = false ; send_display(2, false) ; refresh_display() end\nControls.DispAllOn.EventHandler = function()\n  disp = {true, true}\n  send_display(1, true)\n  send_display(2, true)\n  refresh_display()\nend\nControls.DispAllOff.EventHandler = function()\n  disp = {false, false}\n  send_display(1, false)\n  send_display(2, false)\n  refresh_display()\nend\n\n-- ---- 灯光 / 窗帘 ----------------------------------------------------------\nControls.Z1Light.EventHandler = function()\n  light[1] = Controls.Z1Light.Value\n  send_light(1, light[1])\n  refresh_light()\nend\nControls.Z2Light.EventHandler = function()\n  light[2] = Controls.Z2Light.Value\n  send_light(2, light[2])\n  refresh_light()\nend\nControls.Z1LightOn.EventHandler  = function() light[1] = 100 ; send_light(1, 100) ; refresh_light() end\nControls.Z1LightOff.EventHandler = function() light[1] = 0   ; send_light(1, 0)   ; refresh_light() end\nControls.Z2LightOn.EventHandler  = function() light[2] = 100 ; send_light(2, 100) ; refresh_light() end\nControls.Z2LightOff.EventHandler = function() light[2] = 0   ; send_light(2, 0)   ; refresh_light() end\n\nControls.Z1CurtainOpen.EventHandler  = function() curtain[1] = \"打开\" ; send_curtain(1, \"open\")  ; refresh_light() end\nControls.Z1CurtainStop.EventHandler  = function() curtain[1] = \"停止\" ; send_curtain(1, \"stop\")  ; refresh_light() end\nControls.Z1CurtainClose.EventHandler = function() curtain[1] = \"关闭\" ; send_curtain(1, \"close\") ; refresh_light() end\nControls.Z2CurtainOpen.EventHandler  = function() curtain[2] = \"打开\" ; send_curtain(2, \"open\")  ; refresh_light() end\nControls.Z2CurtainStop.EventHandler  = function() curtain[2] = \"停止\" ; send_curtain(2, \"stop\")  ; refresh_light() end\nControls.Z2CurtainClose.EventHandler = function() curtain[2] = \"关闭\" ; send_curtain(2, \"close\") ; refresh_light() end\n\n-- ---- 视频矩阵 ------------------------------------------------------------\nlocal outCtl = {\"MtxOut1\", \"MtxOut2\", \"MtxOut3\", \"MtxOut4\",\n                \"MtxOut5\", \"MtxOut6\", \"MtxOut7\", \"MtxOut8\"}\nlocal inCtl  = {\"MtxIn1\", \"MtxIn2\", \"MtxIn3\", \"MtxIn4\",\n                \"MtxIn5\", \"MtxIn6\", \"MtxIn7\", \"MtxIn8\"}\nfor i = 1, 8 do\n  Controls[outCtl[i]].EventHandler = function()\n    if Controls[outCtl[i]].Boolean then\n      sel = i\n      refresh_matrix()\n    end\n  end\nend\nfor i = 1, 8 do\n  Controls[inCtl[i]].EventHandler = function()\n    route[sel] = i\n    send_matrix(sel, i)\n    refresh_matrix()\n  end\nend\n\n-- ---- 初始化（直接落到会议模式，避免用控件默认值覆盖 DSP 存储值） -------------\napply_mode(\"会议模式\")\n"
+      }
+    }
+  ],
+  "wires": [
+    [
+      "MIC_IN.out.1",
+      "MIC_TRIM.in.1"
+    ],
+    [
+      "MIC_TRIM.out.1",
+      "AEC_01.in.Microphone"
+    ],
+    [
+      "USB_RX.out.1",
+      "AEC_01.in.Reference"
+    ],
+    [
+      "USB_RX.out.1",
+      "MIX_SPK.in.1"
+    ],
+    [
+      "AEC_01.out.Conference",
+      "MIX_SPK.in.2"
+    ],
+    [
+      "MIX_SPK.out.1",
+      "VOL_PROG.in.1"
+    ],
+    [
+      "VOL_PROG.out.1",
+      "SPK_OUT.in.1"
+    ],
+    [
+      "AEC_01.out.Conference",
+      "USB_TX.in.1"
+    ]
+  ],
+  "ucis": [
+    {
+      "name": "董事长会议室",
+      "pages": [
+        {
+          "name": "快捷模式",
+          "color": "#FF1C1D21",
+          "elements": [
+            {
+              "type": "text",
+              "text": "董事长会议室",
+              "x": 252,
+              "y": 28,
+              "w": 620,
+              "h": 46,
+              "color": "#FFFFFFFF",
+              "font_size": 30,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "BOARDROOM · 一键场景",
+              "x": 252,
+              "y": 80,
+              "w": 700,
+              "h": 22,
+              "color": "#FF8A8A8E",
+              "font_size": 12,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "ModeStatus",
+              "x": 860,
+              "y": 30,
+              "w": 376,
+              "h": 48,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 20,
+              "align": "Right"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "ModeMeeting",
+              "x": 252,
+              "y": 150,
+              "w": 470,
+              "h": 232,
+              "label": "会议模式",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 28,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "ModePresentation",
+              "x": 746,
+              "y": 150,
+              "w": 470,
+              "h": 232,
+              "label": "演示模式",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 28,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "ModeAV",
+              "x": 252,
+              "y": 406,
+              "w": 470,
+              "h": 232,
+              "label": "影音模式",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 28,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "ModeAllOff",
+              "x": 746,
+              "y": 406,
+              "w": 470,
+              "h": 232,
+              "label": "全部关闭",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 28,
+              "corner_radius": 12
+            },
+            {
+              "type": "text",
+              "text": "切换场景会同时调整：麦克风 / 节目音量、两台显示器、灯光亮度、窗帘位置、8 路矩阵路由",
+              "x": 252,
+              "y": 690,
+              "w": 900,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            }
+          ]
+        },
+        {
+          "name": "音频调整",
+          "color": "#FF1C1D21",
+          "elements": [
+            {
+              "type": "text",
+              "text": "音频调整",
+              "x": 252,
+              "y": 28,
+              "w": 620,
+              "h": 46,
+              "color": "#FFFFFFFF",
+              "font_size": 30,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "推子直连 DSP：麦克风增益在 AEC 前，节目音量在扬声器前",
+              "x": 252,
+              "y": 80,
+              "w": 700,
+              "h": 22,
+              "color": "#FF8A8A8E",
+              "font_size": 12,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "① 麦克风 · 会议发言",
+              "x": 252,
+              "y": 150,
+              "w": 460,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MicGain",
+              "x": 252,
+              "y": 190,
+              "w": 88,
+              "h": 300,
+              "style": "Fader",
+              "color": "#FFC7C7CC"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MicMute",
+              "x": 376,
+              "y": 190,
+              "w": 200,
+              "h": 76,
+              "label": "静音",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF32232A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MicLed",
+              "x": 402,
+              "y": 300,
+              "w": 44,
+              "h": 44,
+              "style": "Led"
+            },
+            {
+              "type": "text",
+              "text": "会议默认 −12 dB，演示 −18 dB",
+              "x": 376,
+              "y": 370,
+              "w": 300,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "② 节目 · 远端与媒体",
+              "x": 746,
+              "y": 150,
+              "w": 460,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "PgmGain",
+              "x": 746,
+              "y": 190,
+              "w": 88,
+              "h": 300,
+              "style": "Fader",
+              "color": "#FFC7C7CC"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "PgmMute",
+              "x": 870,
+              "y": 190,
+              "w": 200,
+              "h": 76,
+              "label": "静音",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF32232A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "PgmLed",
+              "x": 896,
+              "y": 300,
+              "w": 44,
+              "h": 44,
+              "style": "Led"
+            },
+            {
+              "type": "text",
+              "text": "会议默认 −6 dB，演示 −20 dB",
+              "x": 870,
+              "y": 370,
+              "w": 300,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "AudioReset",
+              "x": 252,
+              "y": 640,
+              "w": 460,
+              "h": 76,
+              "label": "恢复到当前场景默认音量",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "text",
+              "text": "静音后 LED 熄灭；再按一次解除",
+              "x": 252,
+              "y": 736,
+              "w": 600,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            }
+          ]
+        },
+        {
+          "name": "视频矩阵",
+          "color": "#FF1C1D21",
+          "elements": [
+            {
+              "type": "text",
+              "text": "视频矩阵切换",
+              "x": 252,
+              "y": 28,
+              "w": 620,
+              "h": 46,
+              "color": "#FFFFFFFF",
+              "font_size": 30,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "① 先点输出",
+              "x": 252,
+              "y": 148,
+              "w": 460,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "② 再点信源（同一输出可直接改）",
+              "x": 252,
+              "y": 268,
+              "w": 460,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut1",
+              "x": 252,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT1",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut2",
+              "x": 372,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT2",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut3",
+              "x": 492,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT3",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut4",
+              "x": 612,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT4",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut5",
+              "x": 732,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT5",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut6",
+              "x": 852,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT6",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut7",
+              "x": 972,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT7",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxOut8",
+              "x": 1092,
+              "y": 180,
+              "w": 112,
+              "h": 64,
+              "label": "OUT8",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn1",
+              "x": 252,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN1",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn2",
+              "x": 372,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN2",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn3",
+              "x": 492,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN3",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn4",
+              "x": 612,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN4",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn5",
+              "x": 732,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN5",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn6",
+              "x": 852,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN6",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn7",
+              "x": 972,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN7",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxIn8",
+              "x": 1092,
+              "y": 300,
+              "w": 112,
+              "h": 64,
+              "label": "IN8",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow1",
+              "x": 252,
+              "y": 404,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow5",
+              "x": 746,
+              "y": 404,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow2",
+              "x": 252,
+              "y": 452,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow6",
+              "x": 746,
+              "y": 452,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow3",
+              "x": 252,
+              "y": 500,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow7",
+              "x": 746,
+              "y": 500,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow4",
+              "x": 252,
+              "y": 548,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxRow8",
+              "x": 746,
+              "y": 548,
+              "w": 460,
+              "h": 42,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "MtxHint",
+              "x": 252,
+              "y": 606,
+              "w": 900,
+              "h": 40,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            }
+          ]
+        },
+        {
+          "name": "显示器",
+          "color": "#FF1C1D21",
+          "elements": [
+            {
+              "type": "text",
+              "text": "显示器开关",
+              "x": 252,
+              "y": 28,
+              "w": 620,
+              "h": 46,
+              "color": "#FFFFFFFF",
+              "font_size": 30,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "两台显示器独立控制，也可整组开关",
+              "x": 252,
+              "y": 80,
+              "w": 700,
+              "h": 22,
+              "color": "#FF8A8A8E",
+              "font_size": 12,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "显示器 1 · 主屏（投影 / 大屏）",
+              "x": 252,
+              "y": 150,
+              "w": 460,
+              "h": 24,
+              "color": "#FFC7C7CC",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp1On",
+              "x": 252,
+              "y": 184,
+              "w": 280,
+              "h": 84,
+              "label": "开启",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp1Off",
+              "x": 552,
+              "y": 184,
+              "w": 280,
+              "h": 84,
+              "label": "关闭",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp1Led",
+              "x": 860,
+              "y": 204,
+              "w": 44,
+              "h": 44,
+              "style": "Led"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp1Text",
+              "x": 920,
+              "y": 206,
+              "w": 280,
+              "h": 44,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "显示器 2 · 副屏（洽谈区）",
+              "x": 252,
+              "y": 330,
+              "w": 460,
+              "h": 24,
+              "color": "#FFC7C7CC",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp2On",
+              "x": 252,
+              "y": 364,
+              "w": 280,
+              "h": 84,
+              "label": "开启",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp2Off",
+              "x": 552,
+              "y": 364,
+              "w": 280,
+              "h": 84,
+              "label": "关闭",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp2Led",
+              "x": 860,
+              "y": 384,
+              "w": 44,
+              "h": 44,
+              "style": "Led"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Disp2Text",
+              "x": 920,
+              "y": 386,
+              "w": 280,
+              "h": 44,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "DispAllOn",
+              "x": 252,
+              "y": 560,
+              "w": 280,
+              "h": 84,
+              "label": "全部开启",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "DispAllOff",
+              "x": 552,
+              "y": 560,
+              "w": 280,
+              "h": 84,
+              "label": "全部关闭",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 18,
+              "corner_radius": 12
+            }
+          ]
+        },
+        {
+          "name": "灯光窗帘",
+          "color": "#FF1C1D21",
+          "elements": [
+            {
+              "type": "text",
+              "text": "灯光窗帘",
+              "x": 252,
+              "y": 28,
+              "w": 620,
+              "h": 46,
+              "color": "#FFFFFFFF",
+              "font_size": 30,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "两个区域独立调光，窗帘 打开 / 停止 / 关闭",
+              "x": 252,
+              "y": 80,
+              "w": 700,
+              "h": 22,
+              "color": "#FF8A8A8E",
+              "font_size": 12,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "区域一 · 董事长位",
+              "x": 252,
+              "y": 150,
+              "w": 460,
+              "h": 24,
+              "color": "#FFC7C7CC",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1Light",
+              "x": 252,
+              "y": 190,
+              "w": 88,
+              "h": 280,
+              "style": "Fader",
+              "color": "#FFC7C7CC"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1LightOn",
+              "x": 376,
+              "y": 190,
+              "w": 190,
+              "h": 68,
+              "label": "灯光开",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1LightOff",
+              "x": 376,
+              "y": 266,
+              "w": 190,
+              "h": 68,
+              "label": "灯光关",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1LightLed",
+              "x": 402,
+              "y": 360,
+              "w": 44,
+              "h": 44,
+              "style": "Led"
+            },
+            {
+              "type": "text",
+              "text": "窗帘",
+              "x": 376,
+              "y": 432,
+              "w": 460,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1CurtainOpen",
+              "x": 376,
+              "y": 462,
+              "w": 190,
+              "h": 60,
+              "label": "打开",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1CurtainStop",
+              "x": 376,
+              "y": 530,
+              "w": 190,
+              "h": 60,
+              "label": "停止",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1CurtainClose",
+              "x": 376,
+              "y": 598,
+              "w": 190,
+              "h": 60,
+              "label": "关闭",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z1CurtainText",
+              "x": 586,
+              "y": 472,
+              "w": 130,
+              "h": 40,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFC7C7CC",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "text",
+              "text": "区域二 · 洽谈区",
+              "x": 746,
+              "y": 150,
+              "w": 460,
+              "h": 24,
+              "color": "#FFC7C7CC",
+              "font_size": 15,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2Light",
+              "x": 746,
+              "y": 190,
+              "w": 88,
+              "h": 280,
+              "style": "Fader",
+              "color": "#FFC7C7CC"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2LightOn",
+              "x": 870,
+              "y": 190,
+              "w": 190,
+              "h": 68,
+              "label": "灯光开",
+              "style": "Button",
+              "color": "#FF2F8F5B",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2LightOff",
+              "x": 870,
+              "y": 266,
+              "w": 190,
+              "h": 68,
+              "label": "灯光关",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2LightLed",
+              "x": 896,
+              "y": 360,
+              "w": 44,
+              "h": 44,
+              "style": "Led"
+            },
+            {
+              "type": "text",
+              "text": "窗帘",
+              "x": 870,
+              "y": 432,
+              "w": 460,
+              "h": 24,
+              "color": "#FF8A8A8E",
+              "font_size": 13,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2CurtainOpen",
+              "x": 870,
+              "y": 462,
+              "w": 190,
+              "h": 60,
+              "label": "打开",
+              "style": "Button",
+              "color": "#FF2F6FEB",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2CurtainStop",
+              "x": 870,
+              "y": 530,
+              "w": 190,
+              "h": 60,
+              "label": "停止",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF24252A",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2CurtainClose",
+              "x": 870,
+              "y": 598,
+              "w": 190,
+              "h": 60,
+              "label": "关闭",
+              "style": "Button",
+              "color": "#FF2C2D33",
+              "off_color": "#FF2A2226",
+              "text_color": "#FFFFFFFF",
+              "font_size": 16,
+              "corner_radius": 12
+            },
+            {
+              "type": "control",
+              "component": "SYS",
+              "control": "Z2CurtainText",
+              "x": 1080,
+              "y": 472,
+              "w": 130,
+              "h": 40,
+              "style": "Text",
+              "color": "#FF1C1D21",
+              "text_color": "#FFC7C7CC",
+              "font_size": 15,
+              "align": "Left"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

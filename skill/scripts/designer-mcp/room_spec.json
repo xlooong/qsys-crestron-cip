@@ -1,0 +1,235 @@
+{
+  "core": {
+    "model": "Core 110f",
+    "name": "Core-1"
+  },
+  "usb_sound_cards": 1,
+  "pages": [
+    "Audio",
+    "Control"
+  ],
+  "components": [
+    {
+      "name": "MIC_IN",
+      "inventory": "Mic/Line In",
+      "page": "Audio",
+      "x": 60,
+      "y": 120
+    },
+    {
+      "name": "USB_RX",
+      "inventory": "USB Sound Card 1 In",
+      "page": "Audio",
+      "x": 60,
+      "y": 460
+    },
+    {
+      "name": "AEC_01",
+      "class": "acoustic_echo_canceler_simd",
+      "page": "Audio",
+      "x": 380,
+      "y": 100,
+      "properties": {
+        "channel_count": 1
+      },
+      "script_access": "All"
+    },
+    {
+      "name": "AEC_02",
+      "class": "acoustic_echo_canceler_simd",
+      "page": "Audio",
+      "x": 380,
+      "y": 280,
+      "properties": {
+        "channel_count": 1
+      },
+      "script_access": "All"
+    },
+    {
+      "name": "VOL_ZONE",
+      "class": "gain",
+      "page": "Audio",
+      "x": 1000,
+      "y": 160,
+      "script_access": "All",
+      "values": {
+        "gain": -6,
+        "mute": false
+      }
+    },
+    {
+      "name": "SPK_OUT",
+      "inventory": "Line Out",
+      "page": "Audio",
+      "x": 1260,
+      "y": 160
+    },
+    {
+      "name": "USB_TX",
+      "inventory": "USB Sound Card 1 Out",
+      "page": "Audio",
+      "x": 1000,
+      "y": 460
+    },
+    {
+      "name": "ROOM_MODE",
+      "class": "device_controller_script",
+      "page": "Control",
+      "x": 100,
+      "y": 120,
+      "script_access": "All",
+      "text_controller": {
+        "controls": [
+          {
+            "name": "RoomMode",
+            "type": "button",
+            "button_type": "toggle"
+          },
+          {
+            "name": "RoomModeText",
+            "type": "status_text"
+          }
+        ],
+        "lua": "-- Room mode: Meeting / Presentation\nControls.RoomMode.EventHandler = function()\n  if Controls.RoomMode.Boolean then\n    Controls.RoomModeText.String = \"MEETING\"\n  else\n    Controls.RoomModeText.String = \"PRESENTATION\"\n  end\nend\n"
+      }
+    },
+    {
+      "name": "MIX_SPK",
+      "class": "mixer",
+      "label": "Speaker Mix",
+      "page": "Audio",
+      "x": 700,
+      "y": 120,
+      "properties": {
+        "n_inputs": 3,
+        "n_outputs": 1
+      },
+      "script_access": "All"
+    },
+    {
+      "name": "MIX_TX",
+      "class": "mixer",
+      "label": "Far-End Mix",
+      "page": "Audio",
+      "x": 700,
+      "y": 420,
+      "properties": {
+        "n_inputs": 2,
+        "n_outputs": 1
+      },
+      "script_access": "All"
+    }
+  ],
+  "wires": [
+    [
+      "MIC_IN.out.1",
+      "AEC_01.in.Microphone"
+    ],
+    [
+      "MIC_IN.out.2",
+      "AEC_02.in.Microphone"
+    ],
+    [
+      "USB_RX.out.1",
+      "AEC_01.in.Reference"
+    ],
+    [
+      "USB_RX.out.1",
+      "AEC_02.in.Reference"
+    ],
+    [
+      "USB_RX.out.1",
+      "MIX_SPK.in.1"
+    ],
+    [
+      "AEC_01.out.Conference",
+      "MIX_SPK.in.2"
+    ],
+    [
+      "AEC_02.out.Conference",
+      "MIX_SPK.in.3"
+    ],
+    [
+      "MIX_SPK.out.1",
+      "VOL_ZONE.in.1"
+    ],
+    [
+      "VOL_ZONE.out.1",
+      "SPK_OUT.in.1"
+    ],
+    [
+      "AEC_01.out.Conference",
+      "MIX_TX.in.1"
+    ],
+    [
+      "AEC_02.out.Conference",
+      "MIX_TX.in.2"
+    ],
+    [
+      "MIX_TX.out.1",
+      "USB_TX.in.1"
+    ]
+  ],
+  "ucis": [
+    {
+      "name": "Touch Panel",
+      "pages": [
+        {
+          "name": "Main",
+          "color": "#FF1C1D21",
+          "elements": [
+            {
+              "type": "text",
+              "text": "ROOM VOLUME",
+              "x": 40,
+              "y": 40,
+              "w": 400,
+              "h": 40,
+              "color": "#FFFFFFFF",
+              "font_size": 20,
+              "align": "Left"
+            },
+            {
+              "type": "control",
+              "component": "VOL_ZONE",
+              "control": "gain",
+              "x": 60,
+              "y": 100,
+              "w": 120,
+              "h": 460,
+              "style": "Fader",
+              "color": "#FFD6D9DE"
+            },
+            {
+              "type": "control",
+              "component": "ROOM_MODE",
+              "control": "RoomMode",
+              "x": 240,
+              "y": 100,
+              "w": 300,
+              "h": 120,
+              "label": "MEETING MODE",
+              "color": "#FF2E7D32",
+              "off_color": "#FF3A3B40",
+              "text_color": "#FFFFFFFF",
+              "font_size": 20,
+              "corner_radius": 10
+            },
+            {
+              "type": "control",
+              "component": "ROOM_MODE",
+              "control": "RoomModeText",
+              "x": 240,
+              "y": 250,
+              "w": 300,
+              "h": 60,
+              "style": "Text",
+              "text_color": "#FFD6D9DE",
+              "font_size": 18
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

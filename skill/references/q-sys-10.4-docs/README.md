@@ -60,7 +60,8 @@
 | External_Control_APIs_Overview.md | 六大API总览（QRC/ECP/QRWC/NPM/Communications/Change Groups） |
 | QRC_Overview.md | QRC协议总览（端口1710，JSON RPC 2.0） |
 | QRC_Commands.md | QRC完整命令参考（23606字符，含所有方法与错误码） |
-| ECP_Overview.md | ECP协议总览（legacy端口1702） |
+| ECP_Overview.md | ECP协议总览（legacy端口1702，完整版） |
+| ECP_Commands.md | ECP完整命令参考（端口1702，ASCII Named Control 命令/响应/Change Group/与QRC关系） |
 | Change_Groups.md | Change Groups详解（最多512个，Lua脚本消耗1个slot） |
 
 ### Schematic_Library/ - 组件库 ✅ 62 个页面已完成（57 个组件 + 5 个概述/自定义页，2026-10-16 补齐）
